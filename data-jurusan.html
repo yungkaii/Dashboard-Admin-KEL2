@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Jurusan - AKADEMIK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> AKADEMIK</h2>
+            </div>
+            <nav class="sidebar-nav">
+    <ul>
+        <li>
+            <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        </li>
+        <li class="dropdown active"> <a href="#" class="dropdown-toggle">
+                <i class="fas fa-database"></i> Data <i class="fas fa-chevron-down arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="data-siswa.html">Data Siswa</a></li>
+                <li><a href="data-kelas.html">Data Kelas</a></li>
+                <li><a href="data-jurusan.html">Data Jurusan</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Manajemen Data Jurusan</h1>
+                <p>Kelola data program keahlian atau jurusan yang tersedia.</p>
+            </header>
+
+            <div class="data-container">
+                <div class="toolbar">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Cari jurusan (Kode, Nama)...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="btn btn-primary" id="tambahJurusanBtn">
+                        <i class="fas fa-plus"></i> Tambah Jurusan
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="tabelJurusan">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode Jurusan</th>
+                                <th>Nama Jurusan</th>
+                                <th>Kepala Jurusan</th>
+                                <th>Akreditasi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td>1</td>
+                                <td>PPLG</td>
+                                <td>Pengembangan Perangkat Lunak dan Gim</td>
+                                <td>Dr. Iwan Kurniawan, M.Kom.</td>
+                                <td><span class="status-active">A</span></td>
+                                <td class="actions">
+                                    <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>BCF</td>
+                                <td>Broadcasting dan Perfilman</td>
+                                <td>Andini Putri, S.Sn.</td>
+                                <td><span class="status-active">Unggul</span></td>
+                                <td class="actions">
+                                    <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer>
+                Copyright &copy; 2025 - Dibuat oleh <strong>Kelompok 2</strong>
+            </footer>
+        </main>
+    </div>
+
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalTitle">Tambah Data Jurusan</h2>
+            <form id="jurusanForm">
+                <input type="hidden" id="editIndex">
+                <div class="form-group">
+                    <label for="kodeJurusan">Kode Jurusan</label>
+                    <input type="text" id="kodeJurusan" placeholder="Contoh: PPLG" required>
+                </div>
+                <div class="form-group">
+                    <label for="namaJurusan">Nama Jurusan</label>
+                    <input type="text" id="namaJurusan" placeholder="Contoh: Pengembangan Perangkat Lunak dan Gim" required>
+                </div>
+                <div class="form-group">
+                    <label for="kepalaJurusan">Kepala Jurusan</label>
+                    <input type="text" id="kepalaJurusan" placeholder="Nama lengkap kepala jurusan" required>
+                </div>
+                 <div class="form-group">
+                    <label for="akreditasi">Akreditasi</label>
+                    <input type="text" id="akreditasi" placeholder="Contoh: A, B, Unggul" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dropdown menu
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            if(dropdownToggle) {
+                dropdownToggle.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    this.parentElement.classList.toggle('active');
+                });
+            }
+
+            // Seleksi elemen DOM
+            const modal = document.getElementById('formModal');
+            const tambahBtn = document.getElementById('tambahJurusanBtn');
+            const closeBtn = document.querySelector('.close-button');
+            const jurusanForm = document.getElementById('jurusanForm');
+            const modalTitle = document.getElementById('modalTitle');
+            const tableBody = document.getElementById('tableBody');
+            const editIndexInput = document.getElementById('editIndex');
+
+            // Fungsi untuk membuka modal
+            const openModal = (title, data = {}, index = -1) => {
+                modalTitle.textContent = title;
+                jurusanForm.reset();
+                document.getElementById('kodeJurusan').value = data.kodeJurusan || '';
+                document.getElementById('namaJurusan').value = data.namaJurusan || '';
+                document.getElementById('kepalaJurusan').value = data.kepalaJurusan || '';
+                document.getElementById('akreditasi').value = data.akreditasi || '';
+                editIndexInput.value = index;
+                modal.style.display = 'block';
+            };
+
+            // Fungsi untuk menutup modal
+            const closeModal = () => {
+                modal.style.display = 'none';
+            };
+
+            // Event listener untuk tombol Tambah
+            tambahBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('Tambah Data Jurusan');
+            });
+
+            // Event listener untuk tombol close modal
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => {
+                if (e.target == modal) {
+                    closeModal();
+                }
+            });
+
+            // Event listener untuk form submission (Tambah & Ubah)
+            jurusanForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const kodeJurusan = document.getElementById('kodeJurusan').value;
+                const namaJurusan = document.getElementById('namaJurusan').value;
+                const kepalaJurusan = document.getElementById('kepalaJurusan').value;
+                const akreditasi = document.getElementById('akreditasi').value;
+                const editIndex = editIndexInput.value;
+
+                if (editIndex === '-1') { // Mode Tambah
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${tableBody.rows.length + 1}</td>
+                        <td>${kodeJurusan}</td>
+                        <td>${namaJurusan}</td>
+                        <td>${kepalaJurusan}</td>
+                        <td><span class="status-active">${akreditasi}</span></td>
+                        <td class="actions">
+                            <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(newRow);
+                } else { // Mode Ubah
+                    const row = tableBody.rows[editIndex];
+                    row.cells[1].textContent = kodeJurusan;
+                    row.cells[2].textContent = namaJurusan;
+                    row.cells[3].textContent = kepalaJurusan;
+                    row.cells[4].innerHTML = `<span class="status-active">${akreditasi}</span>`;
+                }
+                closeModal();
+            });
+
+            // Event listener untuk tombol Ubah dan Hapus (Event Delegation)
+            tableBody.addEventListener('click', function(e) {
+                const target = e.target.closest('button');
+                if (!target) return;
+
+                const row = target.closest('tr');
+
+                if (target.classList.contains('btn-delete')) {
+                    if (confirm('Apakah Anda yakin ingin menghapus data jurusan ini?')) {
+                        row.remove();
+                        // Update nomor urut setelah hapus
+                        Array.from(tableBody.rows).forEach((r, i) => {
+                            r.cells[0].textContent = i + 1;
+                        });
+                    }
+                }
+
+                if (target.classList.contains('btn-edit')) {
+                    const data = {
+                        kodeJurusan: row.cells[1].textContent,
+                        namaJurusan: row.cells[2].textContent,
+                        kepalaJurusan: row.cells[3].textContent,
+                        akreditasi: row.cells[4].textContent,
+                    };
+                    openModal('Ubah Data Jurusan', data, row.rowIndex - 1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard AKADEMIK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> AKADEMIK</h2>
+            </div>
+            <nav class="sidebar-nav">
+    <ul>
+        <li>
+            <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        </li>
+        <li class="dropdown active"> <a href="#" class="dropdown-toggle">
+                <i class="fas fa-database"></i> Data <i class="fas fa-chevron-down arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="data-siswa.html">Data Siswa</a></li>
+                <li><a href="data-kelas.html">Data Kelas</a></li>
+                <li><a href="data-jurusan.html">Data Jurusan</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Selamat Datang di Dashboard</h1>
+                <p>Sistem Informasi Akademik Kelompok 2</p>
+            </header>
+
+            <div class="content-cards">
+                <div class="card">
+                    <h3>Total Siswa</h3>
+                    <p>1,258</p>
+                </div>
+                <div class="card">
+                    <h3>Jumlah Kelas</h3>
+                    <p>40</p>
+                </div>
+                <div class="card">
+                    <h3>Jumlah Jurusan</h3>
+                    <p>5</p>
+                </div>
+            </div>
+
+            <footer>
+                Copyright &copy; 2025 - Dibuat oleh <strong>Kelompok 2</strong>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            
+            dropdownToggle.addEventListener('click', function(event) {
+                event.preventDefault();
+                const parent = this.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Kelas - AKADEMIK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> AKADEMIK</h2>
+            </div>
+            <nav class="sidebar-nav">
+    <ul>
+        <li>
+            <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        </li>
+        <li class="dropdown active"> <a href="#" class="dropdown-toggle">
+                <i class="fas fa-database"></i> Data <i class="fas fa-chevron-down arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="data-siswa.html">Data Siswa</a></li>
+                <li><a href="data-kelas.html">Data Kelas</a></li>
+                <li><a href="data-jurusan.html">Data Jurusan</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Manajemen Data Kelas</h1>
+                <p>Kelola data kelas, tambah, ubah, atau hapus data.</p>
+            </header>
+
+            <div class="data-container">
+                <div class="toolbar">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Cari kelas (Kode, Nama)...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="btn btn-primary" id="tambahKelasBtn">
+                        <i class="fas fa-plus"></i> Tambah Kelas
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="tabelKelas">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode Kelas</th>
+                                <th>Nama Kelas</th>
+                                <th>Wali Kelas</th>
+                                <th>Jumlah Siswa</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td>1</td>
+                                <td>X-PPLG-1</td>
+                                <td>Kelas 10 PPLG 1</td>
+                                <td>Drs. Budi Santoso</td>
+                                <td>36</td>
+                                <td class="actions">
+                                    <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>XI-BCF-2</td>
+                                <td>Kelas 11 BCF 2</td>
+                                <td>Siti Aminah, S.Pd.</td>
+                                <td>34</td>
+                                <td class="actions">
+                                    <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer>
+                Copyright &copy; 2025 - Dibuat oleh <strong>Kelompok 2</strong>
+            </footer>
+        </main>
+    </div>
+
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalTitle">Tambah Data Kelas</h2>
+            <form id="kelasForm">
+                <input type="hidden" id="editIndex">
+                <div class="form-group">
+                    <label for="kodeKelas">Kode Kelas</label>
+                    <input type="text" id="kodeKelas" placeholder="Contoh: X-PPLG-1" required>
+                </div>
+                <div class="form-group">
+                    <label for="namaKelas">Nama Kelas</label>
+                    <input type="text" id="namaKelas" placeholder="Contoh: Kelas 10 PPLG 1" required>
+                </div>
+                <div class="form-group">
+                    <label for="waliKelas">Wali Kelas</label>
+                    <input type="text" id="waliKelas" placeholder="Nama lengkap wali kelas" required>
+                </div>
+                 <div class="form-group">
+                    <label for="jumlahSiswa">Jumlah Siswa</label>
+                    <input type="number" id="jumlahSiswa" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dropdown menu
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            if(dropdownToggle) {
+                dropdownToggle.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    this.parentElement.classList.toggle('active');
+                });
+            }
+
+            // Seleksi elemen DOM
+            const modal = document.getElementById('formModal');
+            const tambahBtn = document.getElementById('tambahKelasBtn');
+            const closeBtn = document.querySelector('.close-button');
+            const kelasForm = document.getElementById('kelasForm');
+            const modalTitle = document.getElementById('modalTitle');
+            const tableBody = document.getElementById('tableBody');
+            const editIndexInput = document.getElementById('editIndex');
+
+            // Fungsi untuk membuka modal
+            const openModal = (title, data = {}, index = -1) => {
+                modalTitle.textContent = title;
+                kelasForm.reset();
+                document.getElementById('kodeKelas').value = data.kodeKelas || '';
+                document.getElementById('namaKelas').value = data.namaKelas || '';
+                document.getElementById('waliKelas').value = data.waliKelas || '';
+                document.getElementById('jumlahSiswa').value = data.jumlahSiswa || '';
+                editIndexInput.value = index;
+                modal.style.display = 'block';
+            };
+
+            // Fungsi untuk menutup modal
+            const closeModal = () => {
+                modal.style.display = 'none';
+            };
+
+            // Event listener untuk tombol Tambah
+            tambahBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('Tambah Data Kelas');
+            });
+
+            // Event listener untuk tombol close modal
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => {
+                if (e.target == modal) {
+                    closeModal();
+                }
+            });
+
+            // Event listener untuk form submission (Tambah & Ubah)
+            kelasForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const kodeKelas = document.getElementById('kodeKelas').value;
+                const namaKelas = document.getElementById('namaKelas').value;
+                const waliKelas = document.getElementById('waliKelas').value;
+                const jumlahSiswa = document.getElementById('jumlahSiswa').value;
+                const editIndex = editIndexInput.value;
+
+                if (editIndex === '-1') { // Mode Tambah
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${tableBody.rows.length + 1}</td>
+                        <td>${kodeKelas}</td>
+                        <td>${namaKelas}</td>
+                        <td>${waliKelas}</td>
+                        <td>${jumlahSiswa}</td>
+                        <td class="actions">
+                            <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(newRow);
+                } else { // Mode Ubah
+                    const row = tableBody.rows[editIndex];
+                    row.cells[1].textContent = kodeKelas;
+                    row.cells[2].textContent = namaKelas;
+                    row.cells[3].textContent = waliKelas;
+                    row.cells[4].textContent = jumlahSiswa;
+                }
+                closeModal();
+            });
+
+            // Event listener untuk tombol Ubah dan Hapus (Event Delegation)
+            tableBody.addEventListener('click', function(e) {
+                const target = e.target.closest('button');
+                if (!target) return;
+
+                const row = target.closest('tr');
+
+                if (target.classList.contains('btn-delete')) {
+                    if (confirm('Apakah Anda yakin ingin menghapus data kelas ini?')) {
+                        row.remove();
+                        // Update nomor urut setelah hapus
+                        Array.from(tableBody.rows).forEach((r, i) => {
+                            r.cells[0].textContent = i + 1;
+                        });
+                    }
+                }
+
+                if (target.classList.contains('btn-edit')) {
+                    const data = {
+                        kodeKelas: row.cells[1].textContent,
+                        namaKelas: row.cells[2].textContent,
+                        waliKelas: row.cells[3].textContent,
+                        jumlahSiswa: row.cells[4].textContent,
+                    };
+                    openModal('Ubah Data Kelas', data, row.rowIndex - 1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

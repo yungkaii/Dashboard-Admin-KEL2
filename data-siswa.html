@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - AKADEMIK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> AKADEMIK</h2>
+            </div>
+            <nav class="sidebar-nav">
+    <ul>
+        <li>
+            <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        </li>
+        <li class="dropdown active"> <a href="#" class="dropdown-toggle">
+                <i class="fas fa-database"></i> Data <i class="fas fa-chevron-down arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="data-siswa.html">Data Siswa</a></li>
+                <li><a href="data-kelas.html">Data Kelas</a></li>
+                <li><a href="data-jurusan.html">Data Jurusan</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Manajemen Data Siswa</h1>
+                <p>Kelola data siswa, tambah, ubah, atau hapus data.</p>
+            </header>
+
+            <div class="data-container">
+                <div class="toolbar">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Cari siswa (NISN, Nama)...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="btn btn-primary" id="tambahSiswaBtn">
+                        <i class="fas fa-plus"></i> Tambah Siswa
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="tabelSiswa">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NISN</th>
+                                <th>Nama Lengkap</th>
+                                <th>Jurusan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td>1</td>
+                                <td>0051234567</td>
+                                <td>Ahmad Subarjo</td>
+                                <td>Pengembangan Perangkat Lunak Dan Gim</td>
+                                <td><span class="status-active">Aktif</span></td>
+                                <td class="actions">
+                                    <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>0057654321</td>
+                                <td>Bunga Citra Lestari</td>
+                                <td>Broadcasting Dan Perfilman</td>
+                                <td><span class="status-active">Aktif</span></td>
+                                <td class="actions">
+                                    <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer>
+                Copyright &copy; 2025 - Dibuat oleh <strong>Kelompok 2</strong>
+            </footer>
+        </main>
+    </div>
+
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalTitle">Tambah Data Siswa</h2>
+            <form id="siswaForm">
+                <input type="hidden" id="editIndex"> <div class="form-group">
+                    <label for="nisn">NISN</label>
+                    <input type="text" id="nisn" required>
+                </div>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" required>
+                </div>
+                <div class="form-group">
+                    <label for="jurusan">Jurusan</label>
+                    <select id="jurusan" required>
+                        <option value="Pengembangan Perangkat Lunak Dan Gim">Pengembangan Perangkat Lunak Dan Gim</option>
+                        <option value="Broadcasting Dan Perfilman">Broadcasting Dan Perfilman</option>
+                        <option value="Animasi">Animasi</option>
+                        <option value="Teknik Pengelasan Dan Fabrikasi Logam">Teknik Pengelasan Dan Fabrikasi Logam</option>
+                        <option value="Teknik Otomotif">Teknik Otomotif</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" required>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Non-Aktif">Non-Aktif</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dropdown menu
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            if(dropdownToggle) {
+                dropdownToggle.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    this.parentElement.classList.toggle('active');
+                });
+            }
+
+            // Seleksi elemen DOM
+            const modal = document.getElementById('formModal');
+            const tambahBtn = document.getElementById('tambahSiswaBtn');
+            const closeBtn = document.querySelector('.close-button');
+            const siswaForm = document.getElementById('siswaForm');
+            const modalTitle = document.getElementById('modalTitle');
+            const tableBody = document.getElementById('tableBody');
+            const editIndexInput = document.getElementById('editIndex');
+
+            // Fungsi untuk membuka modal
+            const openModal = (title, data = {}, index = -1) => {
+                modalTitle.textContent = title;
+                siswaForm.reset();
+                document.getElementById('nisn').value = data.nisn || '';
+                document.getElementById('nama').value = data.nama || '';
+                document.getElementById('jurusan').value = data.jurusan || 'Pengembangan Perangkat Lunak Dan Gim';
+                document.getElementById('status').value = data.status || 'Aktif';
+                editIndexInput.value = index;
+                modal.style.display = 'block';
+            };
+
+            // Fungsi untuk menutup modal
+            const closeModal = () => {
+                modal.style.display = 'none';
+            };
+
+            // Event listener untuk tombol Tambah Siswa
+            tambahBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('Tambah Data Siswa');
+            });
+
+            // Event listener untuk tombol close modal
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => {
+                if (e.target == modal) {
+                    closeModal();
+                }
+            });
+
+            // Event listener untuk form submission (Tambah & Ubah)
+            siswaForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nisn = document.getElementById('nisn').value;
+                const nama = document.getElementById('nama').value;
+                const jurusan = document.getElementById('jurusan').value;
+                const status = document.getElementById('status').value;
+                const editIndex = editIndexInput.value;
+
+                const statusClass = status === 'Aktif' ? 'status-active' : 'status-inactive';
+
+                if (editIndex === '-1') { // Mode Tambah
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${tableBody.rows.length + 1}</td>
+                        <td>${nisn}</td>
+                        <td>${nama}</td>
+                        <td>${jurusan}</td>
+                        <td><span class="${statusClass}">${status}</span></td>
+                        <td class="actions">
+                            <button class="btn-action btn-edit" title="Ubah"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(newRow);
+                } else { // Mode Ubah
+                    const row = tableBody.rows[editIndex];
+                    row.cells[1].textContent = nisn;
+                    row.cells[2].textContent = nama;
+                    row.cells[3].textContent = jurusan;
+                    row.cells[4].innerHTML = `<span class="${statusClass}">${status}</span>`;
+                }
+
+                closeModal();
+            });
+
+            // Event listener untuk tombol Ubah dan Hapus (Event Delegation)
+            tableBody.addEventListener('click', function(e) {
+                const target = e.target.closest('button');
+                if (!target) return;
+
+                const row = target.closest('tr');
+
+                if (target.classList.contains('btn-delete')) {
+                    if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+                        row.remove();
+                        // Update nomor urut setelah hapus
+                        Array.from(tableBody.rows).forEach((r, i) => {
+                            r.cells[0].textContent = i + 1;
+                        });
+                    }
+                }
+
+                if (target.classList.contains('btn-edit')) {
+                    const data = {
+                        nisn: row.cells[1].textContent,
+                        nama: row.cells[2].textContent,
+                        jurusan: row.cells[3].textContent,
+                        status: row.cells[4].textContent
+                    };
+                    openModal('Ubah Data Siswa', data, row.rowIndex - 1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
